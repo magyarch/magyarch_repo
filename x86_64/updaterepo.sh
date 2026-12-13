@@ -1,17 +1,21 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -e
 
-# echo "Fájlok törlése"
+# A scripttel megegyező mappában (x86_64/) dolgozunk
+cd "$(dirname "$0")"
 
-
-rm magyarch_repo*
-
+# Régi adatbázis törlése
+rm -f magyarch_repo.db* magyarch_repo.files*
 
 echo "repo-add"
-repo-add  -n   magyarch_repo.db.tar.gz *.pkg.tar.zst
-sleep 8
-rm magyarch_repo.db
+repo-add magyarch_repo.db.tar.gz *.pkg.tar.zst
 
-ln -s  -f magyarch_repo.db.tar.gz magyarch_repo.db
+# Symlinkek helyett valódi másolat (a GitHub Pages nem szolgálja ki a symlinkeket)
+cp -f --remove-destination magyarch_repo.db.tar.gz magyarch_repo.db
+cp -f --remove-destination magyarch_repo.files.tar.gz magyarch_repo.files
+
+# Jekyll feldolgozás kikapcsolása a repo gyökerében
+touch ../.nojekyll
 
 echo "####################################"
 echo "Repo Updated!!"
