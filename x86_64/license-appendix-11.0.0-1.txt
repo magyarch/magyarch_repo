@@ -1,0 +1,4 @@
+JoyPixels
+Arch Linux License Appendix
+Updated June 28, 2019
+Arch Linux is permitted to distribute the JoyPixels font file (joypixels-android.ttf), however, users are required to read and accept the enclosed license agreement after installation in order to use this font or otherwise remove the package.
